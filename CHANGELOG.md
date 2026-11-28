@@ -5,6 +5,17 @@ All notable changes to Crew Link are listed here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). As long as the version starts with 0, everything is alpha and
 may still change – including the `.crewlink` file format.
 
+## [0.1.2] – Alpha
+
+_Date: 2026-11-28_
+
+### Changed
+
+- Diagnosis file: shared writer template v1.2. It writes only if the Link-Suite data folder already exists (the
+  launcher is installed) and never creates it. Before writing, it now also removes stack lines, home and temp folders
+  in any spelling, the computer name, `file:` addresses, Windows and network paths, e-mail and MAC addresses, IPv6 and
+  public IPv4 addresses (version numbers stay) and long identifiers. Crew Link itself only writes state, counts and error codes.
+
 ## [0.1.1] – Alpha
 
 _Date: 2026-11-28_

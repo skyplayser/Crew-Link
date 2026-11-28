@@ -80,3 +80,45 @@ describe("Diagnose: Datei (gemeinsamer Schreiber)", () => {
     expect(() => d.stop()).not.toThrow();
   });
 });
+
+describe("Vorlage v1.1: clean() beim Schreiben", () => {
+  it("entfernt, was nie hinein darf; lässt Show-Netz und Timecodes stehen", async () => {
+    const { clean } = await import("../src/main/suite/diagnose-writer");
+    const env = { home: "/Users/philipp", tmp: "/var/folders/x7/abc/T", host: "Philipps-MBP" };
+    const t = (s: string) => clean(s, 300, env);
+    expect(t("Fehler in /USERS/PHILIPP/Shows/a.mp4\n at f (x.js:1)")).toBe("Fehler in ~/Shows/a.mp4");
+    expect(t("C:\\Users\\PHILIP~1\\AppData\\x")).toBe("~\\AppData\\x");
+    expect(t("/private/var/folders/x7/abc/T/y.log")).toBe("[tmp]/y.log");
+    expect(t("NDI-Quelle PHILIPPS-MBP (VJ)")).toBe("NDI-Quelle [Rechner] (VJ)");
+    expect(t("fe80::1 und 93.184.216.34, Art-Net 2.0.0.1, TC 01:00:00:00")).toBe("[IPv6] und [IP], Art-Net 2.0.0.1, TC 01:00:00:00");
+    expect(t("max@example.com aa:bb:cc:dd:ee:ff \\\\nas\\shows file:///x")).toBe("[E-Mail] [MAC] [Freigabe] [Datei]");
+  });
+
+  it("Fehler mit Pfad und Stack landen gefiltert in der Datei", async () => {
+    const dir = tmp();
+    const d = startDiagnose({ id: "crew", app: "Crew Link", version: "0.1.2", dir });
+    d.error(`EACCES: open '${os.homedir()}/Library/Application Support/Crew Link/x.crewlink'\n    at open (node:fs:1)`);
+    d.stop();
+    const text = readFileSync(path.join(dir, "diagnose", "crew.json"), "utf8");
+    expect(text).not.toContain(os.homedir());
+    expect(text).not.toContain("node:fs");
+    expect(text).toContain("EACCES");
+  });
+});
+
+describe("Vorlage v1.2", () => {
+  it("legt den Ordner Link-Suite nie an (Launcher nicht installiert → keine Datei)", async () => {
+    const base = path.join(tmp(), "Link-Suite");
+    const d = startDiagnose({ id: "crew", app: "Crew Link", version: "0.1.2", dir: base });
+    d.report(diagnoseState(input())); d.error("Test");
+    await sleep(1200);
+    d.stop();
+    expect(existsSync(base)).toBe(false);
+  });
+
+  it("IPv4-Filter lässt längere Versionsnummern stehen", async () => {
+    const { clean } = await import("../src/main/suite/diagnose-writer");
+    const env = { home: "/Users/philipp", tmp: "/var/folders/x7/abc/T", host: "Philipps-MBP" };
+    expect(clean("Java 21.0.13.0.3, Server 93.184.216.34", 300, env)).toBe("Java 21.0.13.0.3, Server [IP]");
+  });
+});
