@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.1.0 alpha" src="https://img.shields.io/badge/version-0.1.0%20alpha-FFB020">
+  <img alt="Version 0.1.1 alpha" src="https://img.shields.io/badge/version-0.1.1%20alpha-FFB020">
   <img alt="Tested on one Mac in demo mode" src="https://img.shields.io/badge/tested-one%20Mac%2C%20demo%20mode-3DDC84">
   <img alt="Free" src="https://img.shields.io/badge/price-free-B45CFF">
   <a href="https://github.com/skyplayser/Crew-Link/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/skyplayser/Crew-Link/total?label=Downloads&color=22C8F0"></a>
@@ -44,7 +44,7 @@ or on a screen at the entrance. All of them show the same time, even when the cl
 It only shows times. **Crew Link never stops the music and never switches the light.**
 
 > [!WARNING]
-> **This is the first public alpha (0.1.0, phase 1 of the plan).** It has only been tested in demo mode on the test
+> **This is a public alpha (0.1.1, phase 1 of the plan).** It has only been tested in demo mode on the test
 > computer (one Mac) and with more than 100 automatic tests. The test with real phones and tablets is still to come;
 > Windows and a real club night are not tested either. The app is not
 > signed or notarized. Install it with the **Link-Suite launcher** ([Download](#download)). Try it before an important
@@ -162,7 +162,7 @@ flowchart LR
   C -.->|"tick: house clock, public names<br/>multicast · shown there later"| S
 ```
 
-Everything stays in the local network: no account, no cloud, no telemetry. Crew Link 0.1.0 opens no connection to the
+Everything stays in the local network: no account, no cloud, no telemetry. Crew Link 0.1.1 opens no connection to the
 internet. The countdown inside LJ Link, LJL Link and VJ-Link is planned: Crew Link already sends it, but those programs do
 not show it yet.
 
@@ -179,6 +179,7 @@ Crew Link sends only within the local network. It has no account, no cloud, no t
 | Suite chat: every 5 s a presence signal (program, random id, your chat name and position); each message with name, position, text and time. Newcomers get up to the last 20 messages again from every program in the room – also from Crew Link. Senders can be faked. | every suite program in the network (multicast, unencrypted) | while the suite network is on |
 | *Check in NET Link* opens NET Link on the same computer (`netlink://`) | this computer only | only when you click it |
 | Opening the Link-Suite website (`https://link-suite.de/en/launcher/`) | your browser | only when you click “Get Link-Suite” on the start screen card |
+| Diagnosis file `diagnose/crew.json` (from 0.1.1): state and counts only – event loaded or demo, number of days, floors and slots, web interface and suite network on/off with port, number of connected devices and programs, results of the plan check, error codes. **No** names of acts, events or places, no notes, PINs, chat names or chat texts, no paths, no addresses | this computer only, in the Link-Suite data folder (`~/Library/Application Support/Link-Suite/diagnose/`, Windows `%APPDATA%\Link-Suite\diagnose\`). The Link-Suite launcher sends it only if you tick “Send diagnosis” in its help assistant (off by default) and shows it to you first | kept up to date while Crew Link runs (at most every 30 s); `running: false` after quitting |
 | Phone numbers, e-mails, fees | – | never: Crew Link has no fields for them |
 
 The web interface only answers devices from private address ranges (10/8, 172.16/12, 192.168/16, 169.254/16, 127/8).
@@ -225,7 +226,7 @@ still shows Crew Link as *coming soon*, update the launcher first.
 
 <sub>Single installers of Crew Link (`Crew-Link-macos-arm64.dmg`, `Crew-Link-macos-intel.dmg`, `Crew-Link-windows.exe`) and `SHA256SUMS` are in this repository's [GitHub releases](https://github.com/skyplayser/Crew-Link/releases).</sub>
 
-The launcher and Crew Link 0.1.0 are **not signed or notarized yet**, so both systems may warn on the first start:
+The launcher and Crew Link 0.1.1 are **not signed or notarized yet**, so both systems may warn on the first start:
 
 - **macOS** (“Not Opened”): click *Done*, open *System Settings → Privacy & Security*, scroll down, click **Open Anyway**
   and confirm with your password. Allow access to the local network when macOS asks – otherwise phones and the suite
@@ -251,7 +252,7 @@ Only do this for files you downloaded from this GitHub page or the official webs
 Use the web interface only in the show network or your own crew Wi-Fi, never in the guest Wi-Fi (see
 [Security](#security)).
 
-## What works in 0.1.0 – and what does not yet
+## What works in 0.1.1 – and what does not yet
 
 | Area | State |
 |---|---|
@@ -264,7 +265,7 @@ Use the web interface only in the show network or your own crew Wi-Fi, never in 
 | Windows | **not tested** |
 | Download via the Link-Suite launcher | from release 0.1.0 |
 | Signed and notarized app | **not yet** – macOS and Windows may warn on the first start |
-| PINs and rights, buttons on the phone (*Ready*, *+5 min*) | not yet (phase 2) – in 0.1.0 all browser pages are **read only and without PIN** |
+| PINs and rights, buttons on the phone (*Ready*, *+5 min*) | not yet (phase 2) – in 0.1.1 all browser pages are **read only and without PIN** |
 | Crew chat and EMERGENCY on phones, Bonjour | not yet (phase 2) |
 | Log of the night | not yet (phase 3) |
 | Signals, house light, timecode as time source | not yet (phase 4) |
@@ -273,7 +274,7 @@ Use the web interface only in the show network or your own crew Wi-Fi, never in 
 
 ## Security
 
-- **No PIN in 0.1.0.** Anyone who reaches port 8070 can open every role, including the lead's page with internal names
+- **No PIN in 0.1.1.** Anyone who reaches port 8070 can open every role, including the lead's page with internal names
   (secret guests) and notes. The PINs already exist, but are only checked from phase 2. So switch on the web interface
   only in the show network or a separate crew Wi-Fi with a password – **never in the guest Wi-Fi**.
 - The web interface is **off by default**. It is only on when the lead chooses *Connect phones*.
@@ -338,7 +339,7 @@ it) and dB Link (sound level: measure, warn, log). Not released yet.
 
 ## Build from source
 
-Crew Link is an Electron app in TypeScript, licence **EPL-2.0**. State: **0.1.0 = MVP (phase 1 of the concept)**.
+Crew Link is an Electron app in TypeScript, licence **EPL-2.0**. State: **0.1.1 = MVP (phase 1 of the concept)**.
 Design patterns: [`design/`](design/).
 
 ### Start

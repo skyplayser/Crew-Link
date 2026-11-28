@@ -39,6 +39,7 @@ https://github.com/skyplayser/Crew-Link (auch im Über-Fenster).
 | `src/renderer/intro/program-intro.{js,d.ts,css}`, `src/renderer/intro/icons/` | Suite-Launcher `design/intro-programm/` (Baustein „Programm-Intro“ 1.0, 16.11.2026, unverändert) |
 | `src/renderer/suite/launcher-hint.{js,d.ts,css}`, `src/renderer/suite/icons/` | Suite-Launcher `design/launcher-hinweis/` (Baustein „Hinweis Link-Suite laden“ 1.0, Stand im Suite-Launcher am 17.11.2026, unverändert) |
 | `src/main/suite/launcher-detect{,.test}.ts` | ebenda, mit Abweichungen (QA Runde 4, Nr. 31/35): `reg.exe` über den festen Pfad `%SystemRoot%\System32\reg.exe`, Pfade je Zielsystem mit `path.posix`/`path.win32`; Test läuft über vitest statt `node --test`, ein Test mehr (reg.exe-Pfad) |
+| `src/main/suite/diagnose-writer.ts` | Suite-Launcher `design/diagnose/diagnose-writer.ts` (Baustein „Suite-Diagnose v1“, 28.11.2026, unverändert) |
 | `build/after-pack.cjs` | Suite-Launcher `build/after-pack.cjs` (ursprünglich VD-Link), unverändert bis auf den Kopfkommentar |
 | `build/installer.nsh` | Suite-Launcher `build/installer.nsh`, Programmname angepasst |
 | `scripts/rename-dist.mjs` | Suite-Launcher `scripts/rename-dist.mjs`, Dateinamen angepasst |

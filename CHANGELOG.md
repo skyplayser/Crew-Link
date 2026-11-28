@@ -5,6 +5,18 @@ All notable changes to Crew Link are listed here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). As long as the version starts with 0, everything is alpha and
 may still change – including the `.crewlink` file format.
 
+## [0.1.1] – Alpha
+
+_Date: 2026-11-28_
+
+### Added
+
+- **Suite diagnosis v1** for the help assistant of the Link-Suite launcher: Crew Link keeps a small file
+  `diagnose/crew.json` in the Link-Suite data folder up to date (at start, on important changes, at most every 30 s, and
+  with `running: false` on quit). It holds state and counts only – no names from the timetable, no notes, PINs or chat
+  content, no paths or addresses. No port, no network service. The launcher (1.0.7 or newer) sends it only when you tick
+  “Send diagnosis” in its help assistant; that box is off by default.
+
 ## [0.1.0] – Alpha
 
 _Date: 2026-11-17_

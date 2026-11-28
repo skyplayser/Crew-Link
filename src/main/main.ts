@@ -17,6 +17,8 @@ import { WebServer } from "./webserver";
 import { readSuiteIntro, RunLock, Storage, writeAtomic } from "./storage";
 import { detectLauncher, type LauncherInfo } from "./suite/launcher-detect";
 import { runShots } from "./shots";
+import { startDiagnose, suiteDataDir } from "./suite/diagnose-writer";
+import { diagnoseState } from "../core/diagnose";
 import type { AppState, Prefs } from "../shared/bridge";
 
 declare const APP_VERSION: string;
@@ -109,6 +111,34 @@ let leads: LeadWatch | null = null;
 let leadsDirty = false;
 /** Eine geöffnete Datei hatte die Weboberfläche an: nicht ohne Frage einschalten. */
 let askWeb = false;
+/**
+ * Suite-Diagnose v1 (Suite-Launcher design/diagnose/SPEC.md): diagnose/crew.json im Datenordner der Link-Suite. Nur Zustand
+ * und Zahlen, keine Namen aus dem Timetable, keine PINs, keine Chat-Inhalte; kein Port, kein Netzwerkdienst. Der Launcher
+ * liest die Datei nur, wenn der Nutzer im Hilfe-Assistenten „Diagnose mitschicken“ ankreuzt. Testinstanzen
+ * (CREWLINK_DATA) schreiben in ihren eigenen Ordner, Screenshots gar nicht.
+ */
+let diag: ReturnType<typeof startDiagnose> | null = null;
+let diagLast = "";
+const diagPrev = { web: "", suite: "", save: "" };
+function diagnose(): void {
+  if (!diag) return;
+  const w = web.status();
+  const st = diagnoseState({
+    event, saved: !!file, saveError, web: w,
+    suite: { on: storage.prefs.suiteNet, listening: !!suite?.listening, port: suite?.port ?? SUITE_PORT, ...(suite?.error ? { error: suite.error } : {}) },
+    chatPeers: chat?.state(Number.MAX_SAFE_INTEGER).peers.length ?? 0,
+    otherLeads: leads?.list().length ?? 0, clockJump: jump, askWeb, crashed: runLock.crashed,
+    launcher: launcherForUi(launcher), lang: storage.prefs.lang,
+  });
+  // Fehler beim Übergang merken (nur Codes, nie Namen)
+  const now = { web: w.error ?? "", suite: suite?.error ?? "", save: saveError ?? "" };
+  if (now.web && now.web !== diagPrev.web) diag.error(`Weboberfläche Port ${w.port}: ${now.web}`);
+  if (now.suite && now.suite !== diagPrev.suite) diag.error(`Suite-Netz: ${now.suite}`);
+  if (now.save && now.save !== diagPrev.save) diag.error(`Sichern: ${now.save}`);
+  Object.assign(diagPrev, now);
+  const key = JSON.stringify(st);
+  if (key !== diagLast) { diagLast = key; diag.report(st); }
+}
 
 // ------------------------------------------------------------------ Fenster
 
@@ -191,6 +221,7 @@ function pushState(): void {
     stateTimer = undefined;
     if (main && !main.isDestroyed()) main.webContents.send("state", state());
     keepAwake();
+    diagnose();
   }, 30);
 }
 
@@ -370,6 +401,11 @@ app.whenReady().then(async () => {
     if (event && FLAGS.webOn) { event.settings.web.on = true; await applyWeb(); }
   }
   if (storage.prefs.suiteNet) await startSuite();
+  if (!FLAGS.shot) {
+    const dir = process.env.CREWLINK_DATA ? path.join(path.resolve(process.env.CREWLINK_DATA), "Link-Suite") : suiteDataDir();
+    diag = startDiagnose({ id: "crew", app: "Crew Link", version: VERSION, dir });
+    diagnose();
+  }
   createMain();
 
   // Hausuhr: jede Sekunde mit der Systemuhr vergleichen; Sprung > 2 s → Frage an die Oberfläche
@@ -517,6 +553,7 @@ app.on("will-quit", e => {
     try { await storage?.flush(); } catch { /* egal */ }
     stopSuite();
     await web?.stop().catch(() => { /* egal */ });
+    diag?.stop();
     runLock?.release();
     setTimeout(() => app.quit(), 150);
   })();

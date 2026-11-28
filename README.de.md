@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.1.0 Alpha" src="https://img.shields.io/badge/Version-0.1.0%20Alpha-FFB020">
+  <img alt="Version 0.1.1 Alpha" src="https://img.shields.io/badge/Version-0.1.1%20Alpha-FFB020">
   <img alt="Geprüft auf einem Mac im Demo-Modus" src="https://img.shields.io/badge/gepr%C3%BCft-ein%20Mac%2C%20Demo--Modus-3DDC84">
   <img alt="Kostenlos" src="https://img.shields.io/badge/Preis-kostenlos-B45CFF">
   <a href="https://github.com/skyplayser/Crew-Link/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/skyplayser/Crew-Link/total?label=Downloads&color=22C8F0"></a>
@@ -44,7 +44,7 @@ der Booth oder auf einem Bildschirm am Eingang. Alle zeigen dieselbe Zeit, auch 
 Crew Link zeigt nur Zeiten. **Es stoppt keine Musik und schaltet kein Licht.**
 
 > [!WARNING]
-> **Das ist die erste öffentliche Alpha (0.1.0, Phase 1 des Plans).** Geprüft ist sie nur im Demo-Modus auf dem
+> **Das ist eine öffentliche Alpha (0.1.1, Phase 1 des Plans).** Geprüft ist sie nur im Demo-Modus auf dem
 > Prüfrechner (ein Mac) und mit mehr als 100 automatischen Tests. Der Test mit echten Handys und Tablets steht noch aus;
 > Windows und eine echte Clubnacht sind ebenfalls nicht getestet.
 > Die App ist nicht signiert und nicht notarisiert. Installiert wird sie über den **Launcher Link-Suite**
@@ -164,7 +164,7 @@ flowchart LR
   C -.->|"tick: Hausuhr, öffentliche Namen<br/>Multicast · Anzeige dort folgt"| S
 ```
 
-Alles bleibt im lokalen Netz: kein Konto, keine Cloud, keine Telemetrie. Crew Link 0.1.0 baut keine Verbindung ins
+Alles bleibt im lokalen Netz: kein Konto, keine Cloud, keine Telemetrie. Crew Link 0.1.1 baut keine Verbindung ins
 Internet auf. Der Countdown in LJ Link, LJL Link und VJ-Link ist geplant: Crew Link sendet ihn schon, die anderen
 Programme zeigen ihn aber noch nicht an.
 
@@ -181,6 +181,7 @@ Crew Link sendet nur im lokalen Netz. Es hat kein Konto, keine Cloud, keine Tele
 | Suite-Chat: alle 5 s ein Anwesenheitszeichen (Programm, zufällige Kennung, dein Chat-Name und deine Position); jede Nachricht mit Name, Position, Text und Uhrzeit. Neue im Raum bekommen von jedem Programm, auch von Crew Link, die letzten bis zu 20 Nachrichten noch einmal. Absender lassen sich fälschen. | alle Suite-Programme im Netz (Multicast, unverschlüsselt) | solange das Suite-Netz an ist |
 | *In NET Link prüfen* öffnet NET Link auf demselben Rechner (`netlink://`) | nur dieser Rechner | nur wenn du darauf klickst |
 | Aufruf der Link-Suite-Website (`https://link-suite.de/launcher/`) | dein Browser | nur wenn du auf der Karte im Startbildschirm „Link-Suite laden“ klickst |
+| Diagnose-Datei `diagnose/crew.json` (ab 0.1.1): nur Zustand und Zahlen – Veranstaltung geladen oder Demo, Anzahl Tage, Floors und Slots, Weboberfläche und Suite-Netz an/aus mit Port, Zahl verbundener Geräte und Programme, Ergebnis der Timetable-Prüfung, Fehlercodes. **Keine** Namen von Acts, Veranstaltung oder Ort, keine Notizen, PINs, Chat-Namen oder Chat-Texte, keine Pfade, keine Adressen | nur dieser Rechner, im Datenordner der Link-Suite (`~/Library/Application Support/Link-Suite/diagnose/`, Windows `%APPDATA%\Link-Suite\diagnose\`). Der Launcher Link-Suite schickt sie nur mit, wenn du in seinem Hilfe-Assistenten „Diagnose mitschicken“ ankreuzt (ab Werk aus), und zeigt sie dir vorher | aktuell gehalten, solange Crew Link läuft (höchstens alle 30 s); nach dem Beenden `running: false` |
 | Telefonnummern, E-Mails, Gagen | – | nie: Crew Link hat dafür keine Felder |
 
 Die Weboberfläche antwortet nur Geräten aus privaten Adressbereichen (10/8, 172.16/12, 192.168/16, 169.254/16, 127/8).
@@ -227,7 +228,7 @@ Launcher Crew Link noch als *kommt bald*, aktualisiere zuerst den Launcher.
 
 <sub>Einzelne Installer von Crew Link (`Crew-Link-macos-arm64.dmg`, `Crew-Link-macos-intel.dmg`, `Crew-Link-windows.exe`) und `SHA256SUMS` liegen in den [GitHub-Releases](https://github.com/skyplayser/Crew-Link/releases) dieses Repos.</sub>
 
-Der Launcher und Crew Link 0.1.0 sind **noch nicht signiert und nicht notarisiert**. Beide Systeme können deshalb beim
+Der Launcher und Crew Link 0.1.1 sind **noch nicht signiert und nicht notarisiert**. Beide Systeme können deshalb beim
 ersten Start warnen:
 
 - **macOS** („nicht geöffnet“): auf *Fertig* klicken, *Systemeinstellungen → Datenschutz & Sicherheit* öffnen, nach
@@ -256,7 +257,7 @@ Mach das nur mit Dateien, die du von dieser GitHub-Seite oder der offiziellen We
 Gib die Weboberfläche nur im Show-Netz oder in einem eigenen Crew-WLAN frei, nie im Gäste-WLAN (siehe
 [Sicherheit](#sicherheit)).
 
-## Was in 0.1.0 läuft – und was noch nicht
+## Was in 0.1.1 läuft – und was noch nicht
 
 | Bereich | Stand |
 |---|---|
@@ -269,7 +270,7 @@ Gib die Weboberfläche nur im Show-Netz oder in einem eigenen Crew-WLAN frei, ni
 | Windows | **nicht getestet** |
 | Download über den Launcher Link-Suite | ab Release 0.1.0 |
 | Signierte und notarisierte App | **noch nicht** – macOS und Windows können beim ersten Start warnen |
-| PINs und Rechte, Knöpfe am Handy (*Bereit*, *+5 min*) | noch nicht (Phase 2) – in 0.1.0 sind alle Browser-Seiten **nur lesend und ohne PIN** |
+| PINs und Rechte, Knöpfe am Handy (*Bereit*, *+5 min*) | noch nicht (Phase 2) – in 0.1.1 sind alle Browser-Seiten **nur lesend und ohne PIN** |
 | Crew-Chat und EMERGENCY auf Handys, Bonjour | noch nicht (Phase 2) |
 | Protokoll der Nacht | noch nicht (Phase 3) |
 | Signale, Saallicht, Timecode als Zeitquelle | noch nicht (Phase 4) |
@@ -278,7 +279,7 @@ Gib die Weboberfläche nur im Show-Netz oder in einem eigenen Crew-WLAN frei, ni
 
 ## Sicherheit
 
-- **Keine PIN in 0.1.0.** Wer Port 8070 erreicht, kann jede Rolle öffnen, auch die Seite der Leitung mit internen Namen
+- **Keine PIN in 0.1.1.** Wer Port 8070 erreicht, kann jede Rolle öffnen, auch die Seite der Leitung mit internen Namen
   (Secret Guests) und Notizen. Die PINs gibt es schon, geprüft werden sie erst ab Phase 2. Schalte die Weboberfläche
   deshalb nur im Show-Netz oder in einem eigenen Crew-WLAN mit Passwort ein – **nie im Gäste-WLAN**.
 - Die Weboberfläche ist **ab Werk aus**. An ist sie nur, wenn die Leitung *Handys verbinden* wählt.
@@ -343,7 +344,7 @@ dB Link (Lautstärke messen, warnen, protokollieren). Noch nicht veröffentlicht
 
 ## Selbst bauen
 
-Programm der Link-Suite, Electron + TypeScript, Lizenz **EPL-2.0**. Stand: **0.1.0 = MVP (Phase 1 des Konzepts)**.
+Programm der Link-Suite, Electron + TypeScript, Lizenz **EPL-2.0**. Stand: **0.1.1 = MVP (Phase 1 des Konzepts)**.
 Muster: [`design/`](design/).
 
 ### Starten
