@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://skyplayser.github.io/Crew-Link/">Website</a> &nbsp;·&nbsp;
+  <a href="https://link-suite.de/en/crew-link/">Website</a> &nbsp;·&nbsp;
   <a href="#download">Download</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#part-of-the-link-suite">Link-Suite</a> &nbsp;·&nbsp;
@@ -178,7 +178,7 @@ Crew Link sends only within the local network. It has no account, no cloud, no t
 | `tick` every second: house clock, running day, floors with **public names** only | suite network | while the suite network is on |
 | Suite chat: every 5 s a presence signal (program, random id, your chat name and position); each message with name, position, text and time. Newcomers get up to the last 20 messages again from every program in the room – also from Crew Link. Senders can be faked. | every suite program in the network (multicast, unencrypted) | while the suite network is on |
 | *Check in NET Link* opens NET Link on the same computer (`netlink://`) | this computer only | only when you click it |
-| Opening the Link-Suite website (`https://skyplayser.github.io/Link-Suite/`) | your browser | only when you click “Get Link-Suite” on the start screen card |
+| Opening the Link-Suite website (`https://link-suite.de/en/launcher/`) | your browser | only when you click “Get Link-Suite” on the start screen card |
 | Phone numbers, e-mails, fees | – | never: Crew Link has no fields for them |
 
 The web interface only answers devices from private address ranges (10/8, 172.16/12, 192.168/16, 169.254/16, 127/8).
@@ -205,7 +205,7 @@ night is running, on the big clock or on browser pages.
 
 ## Download
 
-<a href="https://skyplayser.github.io/Link-Suite/"><img src="docs/images/link-suite-icon.svg" width="72" align="left" alt="Link-Suite launcher icon"></a>
+<a href="https://link-suite.de/en/launcher/"><img src="docs/images/link-suite-icon.svg" width="72" align="left" alt="Link-Suite launcher icon"></a>
 
 All programs of the suite are downloaded and installed with one launcher: **Link-Suite**, for Mac and Windows.
 
@@ -217,7 +217,7 @@ All programs of the suite are downloaded and installed with one launcher: **Link
 | macOS, Intel | [Link-Suite-macos-intel.dmg](https://github.com/skyplayser/Link-Suite/releases/latest/download/Link-Suite-macos-intel.dmg) |
 | Windows | [Link-Suite-windows.exe](https://github.com/skyplayser/Link-Suite/releases/latest/download/Link-Suite-windows.exe) |
 
-More about the launcher: [skyplayser.github.io/Link-Suite](https://skyplayser.github.io/Link-Suite/).
+More about the launcher: [link-suite.de/en/launcher](https://link-suite.de/en/launcher/).
 
 Open the launcher and click *Install* next to Crew Link. The launcher downloads Crew Link from this repository's
 releases, checks the file and keeps all programs of the suite up to date. Crew Link needs Link-Suite **1.0.5 or newer**; if the launcher
@@ -497,6 +497,6 @@ Verletzungen von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgese
 <p align="center">
   <sub>Idea SKYPLAYSER/NEXTPHILM<br>
   Prompted with ❤️ made by Claude<br>
-  <a href="https://skyplayser.github.io/Crew-Link/impressum.html">Legal notice (Impressum)</a> ·
-  <a href="https://skyplayser.github.io/Crew-Link/datenschutz.html">Privacy policy</a></sub>
+  <a href="https://link-suite.de/en/impressum/">Legal notice (Impressum)</a> ·
+  <a href="https://link-suite.de/en/datenschutz/">Privacy policy</a></sub>
 </p>
